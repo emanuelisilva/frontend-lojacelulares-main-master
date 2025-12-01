@@ -7,6 +7,7 @@ import Carrinho from './Paginas/carrinho';
 import Login from './Paginas/login';
 import AdminUsuarios from './Paginas/admin-usuarios';
 import ErrorPage from './Paginas/Error';
+import Admin from './Paginas/admin';
 
 interface User {
   name: string;
@@ -31,6 +32,7 @@ function App() {
             <li><Link to="/produtos" className="hover:text-gray-300">Produtos</Link></li>
             <li><Link to="/carrinho" className="hover:text-gray-300">Carrinho</Link></li>
             <li><Link to="/login" className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">Login</Link></li>
+            <li><Link to="/admin" className="hover:text-gray-300">Admin</Link></li>
           </ul>
         </nav>
       </header>
@@ -43,6 +45,8 @@ function App() {
           
           {/* Outras páginas */}
           <Route path="/carrinho" element={<Carrinho />} />
+          <Route path="/admin" element={<Admin/>} />
+
           <Route path="/login" element={<Login />} />
           <Route path="/admin/usuarios" element={<AdminUsuarios />} />
           <Route path="/error" element={<ErrorPage />} />
