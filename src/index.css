@@ -1,1 +1,14 @@
 @import "tailwindcss";
+
+.admin-usuarios-box{
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 2rem;
+    border: 1px solid #ccc;
+    padding: 1rem;
+    box-sizing: border-box;
+}
+.admin-usuarios-box div{
+    font-weight: 500
+}

@@ -1,5 +1,6 @@
 import { useState } from "react"
 import api from "../Api/api"
+import AdminUsuarios from "./admin-usuarios"
 
 type ProdutoType = {
   _id: string,
@@ -38,6 +39,7 @@ export default function Admin() {
                 <input type="text" name="categoria" placeholder="Categoria" />
                 <button type="submit">Cadastrar</button>
             </form>
+            <AdminUsuarios/>
         </>
     );
 }
