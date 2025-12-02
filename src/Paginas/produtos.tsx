@@ -6,6 +6,7 @@ interface ProdutoType {
   nome: string;
   categoria: string;
   preco: number;
+  urlfoto: string;
 }
 
 const user = { tipo: "admin" }; 
@@ -91,6 +92,7 @@ export default function Produtos() {
           <li key={p._id} className="p-3 border rounded flex justify-between items-center shadow-sm">
             <div>
               <span className="font-semibold">{p.nome}</span> - <span>{p.categoria}</span> - <span className="font-bold">R${p.preco.toFixed(2).replace('.',',')}</span>
+              <img src={p.urlfoto} alt={p.nome} className="w-16 h-16 object-cover ml-4 rounded" />
             </div>
             <div className="space-x-2">
               <button 

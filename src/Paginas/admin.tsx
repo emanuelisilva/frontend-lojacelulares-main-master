@@ -6,7 +6,7 @@ type ProdutoType = {
   nome: string,
   preco: number,
   urlfoto: string,
-  descricao: string
+  categoria: string
 }
 export default function Admin() {
      const [produtos, setProdutos] = useState<ProdutoType[]>([])
@@ -18,7 +18,7 @@ export default function Admin() {
             nome: formData.get('nome') as string,
             preco: Number(formData.get('preco')),
             urlfoto: formData.get('urlfoto') as string,
-            descricao: formData.get('descricao') as string
+            categoria: formData.get('categoria') as string
         }
         api.post("/produtos", data)
             .then((response) => setProdutos([...produtos, response.data]))
@@ -35,7 +35,7 @@ export default function Admin() {
                 <input type="text" name="nome" placeholder="Nome" />
                 <input type="number" name="preco" placeholder="Preço" />
                 <input type="text" name="urlfoto" placeholder="URL da Foto" />
-                <input type="text" name="descricao" placeholder="Descrição" />
+                <input type="text" name="categoria" placeholder="Categoria" />
                 <button type="submit">Cadastrar</button>
             </form>
         </>

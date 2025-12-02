@@ -11,7 +11,7 @@ export default function AdminUsuarios() {
 
   useEffect(() => {
     const tipo = localStorage.getItem("tipo");
-    if (tipo !== "ADMIN") {
+    if (tipo !== "ADMIN") { 
       navigate("/"); // redireciona se não for admin
       return;
     }

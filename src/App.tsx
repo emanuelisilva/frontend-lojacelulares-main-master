@@ -27,7 +27,7 @@ function App() {
     <>
       <header className="bg-gray-800 text-white p-4">
         <nav className="container mx-auto flex justify-between gap-4 items-center">
-          <Link to="/" className="font-bold text-xl">LojaCelulares</Link>
+          <Link to="/" className="font-bold text-xl">Loja Celulares</Link>
           <ul className="flex items-center space-x-4">
             <li><Link to="/produtos" className="hover:text-gray-300">Produtos</Link></li>
             <li><Link to="/carrinho" className="hover:text-gray-300">Carrinho</Link></li>

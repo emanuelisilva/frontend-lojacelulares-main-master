@@ -1,49 +1,69 @@
 import { useEffect, useState } from "react";
 import api from "../Api/api";
+interface ItemCarrinho {
+    _id?: string;
+    produtoId: string;
+    quantidade: number;
+    precoUnitario: number;
+    nome: string;
+}
 
-interface Item { idProduto: string; nome: string; preco: number; quantidade: number; _id?: string; }
+interface Carrinho {
+    usuarioId: string;
+    itens: ItemCarrinho[];
+    dataAtualizacao: Date;
+    total: number;
+}
 
 export default function Carrinho() {
-  const [total,setTotal] = useState(0);
-  const [itens, setItens] = useState<Item[]>([]);
+  const [carrinho, setCarrinho] = useState<Carrinho>();
 
   useEffect(() => { carregar(); }, []);
 
   const carregar = async () => {
     try {
       const res = await api.get(`/carrinho`);
-      setTotal(res.data.total)
-      setItens(res.data.itens || []);
-    } catch (err) { console.error(err); }
+      const lista: Carrinho = res.data || [];
+      setCarrinho(lista);
+    } catch (err) {
+      console.error(err);
+    }
   };
-  
+
   const remover = async (idProduto: string) => {
+    if (!confirm("Remover este item do carrinho?")) return;
     try {
-      await api.delete(`/api/carrinho/${idProduto}`);
-      setItens(prev => prev.filter(i => i.idProduto !== idProduto));
-    } catch (err) { console.error(err); return err && <p className="text-red-500 bg-red-100 p-2 rounded mb-4">{`${err}`}</p>}
+     
+      const resposta = await api.delete(`/carrinho/${idProduto}`);
+       const novoCarrinho:Carrinho = resposta.data;
+      setCarrinho(novoCarrinho);
+
+    } catch (err) {
+      console.error(err);
+      alert("Erro ao remover item do carrinho.");
+    }
   };
-  // Calcula o total do carrinho
 
   return (
     <div className="container mx-auto p-4">
       <h2 className="text-2xl font-bold mb-4">Carrinho de Compras</h2>
-      {itens.length === 0 ? (
+      {carrinho?.itens.length === 0 ? (
         <p>Seu carrinho está vazio.</p>
       ) : (
         <div>
           <ul className="space-y-3">
-            {itens.map(item => (
-              <li key={item.idProduto} className="p-3 border rounded flex justify-between items-center shadow-sm">
+            {carrinho?.itens.map(item => (
+              <li key={item.produtoId} className="p-3 border rounded flex justify-between items-center shadow-sm">
                 <div>
                   <span className="font-semibold">{item.nome}</span>
                   <span className="mx-2">|</span>
                   <span>Qtd: {item.quantidade || 1}</span>
                   <span className="mx-2">|</span>
-                  {/* <span className="font-medium">R$ {item.preco.toFixed(2).replace('.', ',')}</span> */}
+                  <span className="font-medium">R$ {(item.precoUnitario || 0).toFixed(2).replace('.', ',')}</span>
                 </div>
                 <button
-                  onClick={() => remover(item.idProduto)}
+                  onClick={() => remover(item.produtoId)}
+                  aria-label={`Remover ${item.nome}`}
                   className="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600"
                 >
                   Remover
@@ -52,10 +72,13 @@ export default function Carrinho() {
             ))}
           </ul>
           <div className="mt-6 text-right">
-            <h3 className="text-xl font-bold">Total: R$ {total.toFixed(2).replace('.', ',')}</h3>
+            <h3 className="text-xl font-bold">Total: R$ {carrinho?.total.toFixed(2).replace('.', ',')}</h3>
           </div>
         </div>
       )}
     </div>
   );
 }
+/////////////////// jessica 
+
+
