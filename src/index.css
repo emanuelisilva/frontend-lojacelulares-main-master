@@ -12,3 +12,14 @@
 .admin-usuarios-box div{
     font-weight: 500
 }
+.box-cartao{
+    background-color: blueviolet;
+    border-radius: 16px;
+    padding: 16px;
+    color: 
+}
+.cartao{
+    border: 1px solid blue;
+    padding: 5px 2px;
+    background-color: #ccc;
+}

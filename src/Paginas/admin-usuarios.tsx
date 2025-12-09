@@ -11,6 +11,15 @@ interface UsuarioType {
 
 function AdminUsuarios() {
   const [usuarios, setUsuarios] = useState<UsuarioType[]>()
+  async function excluirUsuario(id: string) {
+    if (!confirm("Tem certeza que deseja excluir este usuário?")) return;
+    try {
+      await api.delete(`/usuarios/${id}`)
+      carregarUsuarios()
+    } catch (error) {
+      console.error("Erro ao excluir usuário:", error)
+    }
+  }
   useEffect(() => {
     carregarUsuarios()
   }, [])
@@ -24,14 +33,20 @@ function AdminUsuarios() {
     }
   }
   return (
-    <div>
-      <div>Admin Usuarios</div>
+    <div className="container mx-auto p-4">
+      <h2 className="text-2xl font-bold mb-4">Admin Usuários</h2>
       {usuarios && usuarios.map((usuario) =>
-        <div className="admin-usuarios-box">
-          <div>Nome: {usuario.nome}</div>
-          <div>Email: {usuario.email}</div>
-          <div>Idade: {usuario.idade}</div>
-          <div>Tipo: {usuario.tipo}</div>
+        <div key={usuario._id} className="p-3 border rounded shadow-sm mb-3">
+          <div><strong>Nome:</strong> {usuario.nome}</div>
+          <div><strong>Email:</strong> {usuario.email}</div>
+          <div><strong>Idade:</strong> {usuario.idade}</div>
+          <div><strong>Tipo:</strong> {usuario.tipo}</div>
+          <button 
+            onClick={() => excluirUsuario(usuario._id)}
+            className="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600 mt-2"
+          >
+            Excluir
+          </button>
         </div>
       )}
     </div>

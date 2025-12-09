@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import api from "../Api/api";
+import { Link } from "react-router-dom";
 interface ItemCarrinho {
   _id?: string;
   produtoId: string;
@@ -93,17 +94,18 @@ export default function Carrinho() {
         )}
       </div>
 
-      <button
-        onClick={() => removerCarrinho()}
-        aria-label={`Remover Carrinho `}
-        className="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600"
-      >
-        Remover Carrinho
-      </button>
+      <div className="container mx-auto p-4 flex justify-end gap-2">
+        <button
+          onClick={() => removerCarrinho()}
+          aria-label={`Remover Carrinho `}
+          className="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600"
+        >
+          Remover Carrinho
+        </button>
+        <Link to="/cartao" className="bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600">Cartão</Link>
+      </div>
     </>
   );
 
 }
-/////////////////// jessica 
-
-
+/////////////////// jessica
