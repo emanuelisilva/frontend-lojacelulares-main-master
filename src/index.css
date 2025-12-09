@@ -16,10 +16,17 @@
     background-color: blueviolet;
     border-radius: 16px;
     padding: 16px;
-    color: 
+    color: white;
+    font-size: medium;
+    width: 360px;
 }
 .cartao{
-    border: 1px solid blue;
     padding: 5px 2px;
-    background-color: #ccc;
+}
+.box-botao{
+    background-color: green;
+    border-radius: 5px;
+    margin-top: 10px;
+    color: white;
+    padding: 8px;
 }

@@ -52,7 +52,7 @@ export default function CartaoPagamento() {
           </div>
         </div>
       </div>
-      <button onClick={pagar} disabled={loading} >
+      <button className= "box-botao" onClick={pagar} disabled={loading} >
         {loading ? "Processando..." : "Pagar"}
       </button>
       {status && <p>{status}</p>}
